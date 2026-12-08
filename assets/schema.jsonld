@@ -1,0 +1,14 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "India Air Quality Tracker",
+  "url": "https://apoorvsingh090.github.io/india-air-quality-tracker/",
+  "description": "Track CPCB air quality across 84 Indian cities, compare official bulletins, station cross-checks and CAMS model data, and explore the measured impact of Diwali.",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "publisher": {
+    "@type": "Organization",
+    "name": "India Air Quality Tracker (open-data project)",
+    "url": "https://github.com/apoorvsingh090/india-air-quality-tracker"
+  }
+}

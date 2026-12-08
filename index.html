@@ -9,6 +9,21 @@
       content="Track CPCB air quality across 84 Indian cities, compare official bulletins, station cross-checks and CAMS model data, and explore the measured impact of Diwali."
     />
     <meta name="theme-color" content="#07111f" />
+    <link rel="canonical" href="https://apoorvsingh090.github.io/india-air-quality-tracker/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="India Air Quality Tracker" />
+    <meta property="og:title" content="India Air Quality Tracker — CPCB AQI, live" />
+    <meta
+      property="og:description"
+      content="Track CPCB air quality across 84 Indian cities, compare official bulletins, station cross-checks and CAMS model data, and explore the measured impact of Diwali."
+    />
+    <meta property="og:url" content="https://apoorvsingh090.github.io/india-air-quality-tracker/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="India Air Quality Tracker — CPCB AQI, live" />
+    <meta
+      name="twitter:description"
+      content="Official CPCB AQI across 84 Indian cities, station cross-checks, CAMS model data, and a measured Diwali impact study."
+    />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
@@ -59,6 +74,14 @@
     </nav>
 
     <main>
+      <noscript>
+        <p class="noscript-note">
+          This dashboard needs JavaScript to load the live AQI data files. The underlying open data and
+          rebuild pipeline are on
+          <a href="https://github.com/apoorvsingh090/india-air-quality-tracker">GitHub</a>, and the method,
+          sources and health guidance below remain readable without JavaScript.
+        </p>
+      </noscript>
       <h1 class="sr-only">India Air Quality Tracker — live CPCB air quality across 84 Indian cities</h1>
       <!-- DASHBOARD -->
       <section class="tab-panel" id="panel-dashboard" role="tabpanel" aria-labelledby="tab-dashboard">
@@ -265,6 +288,7 @@
       </div>
     </div>
 
+    <script type="application/ld+json" src="assets/schema.jsonld"></script>
     <script src="assets/app.js"></script>
   </body>
 </html>

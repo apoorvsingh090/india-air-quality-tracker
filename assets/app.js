@@ -49,6 +49,41 @@ const state = {
   diwaliYearKey: null
 };
 
+/* Shareable URL state: ?q=delhi&tab=diwali&city=mumbai (see README).
+   replaceState only — never reloads, and fails soft on file:// pages. */
+function syncUrl(patch) {
+  try {
+    const url = new URL(location.href);
+    for (const [k, v] of Object.entries(patch)) {
+      if (v == null || v === "") url.searchParams.delete(k);
+      else url.searchParams.set(k, v);
+    }
+    history.replaceState(null, "", url);
+  } catch { /* file:// or opaque-origin: URL sync is best-effort */ }
+}
+
+function applyUrlState({ scroll = false } = {}) {
+  const p = new URLSearchParams(location.search);
+  const q = p.get("q") || "";
+  if (q !== state.search) {
+    state.search = q;
+    const input = $("#searchInput");
+    if (input && input.value !== q) input.value = q;
+  }
+  const tabName = p.get("tab");
+  if (tabName) {
+    const btn = $$(".tab").find((b) => b.dataset.tab === tabName);
+    if (btn && !btn.classList.contains("is-active")) selectTab(btn, { scroll });
+  }
+  const cityId = (p.get("city") || "").toLowerCase();
+  if (cityId && state.latest && $("#cityModal")?.hidden) {
+    const city = state.latest.cities.find(
+      (c) => c.id === cityId || c.name.toLowerCase() === cityId
+    );
+    if (city) openCity(city);
+  }
+}
+
 function categoryOf(aqi) {
   if (aqi == null || Number.isNaN(aqi)) return { name: "No data", color: "#64748b" };
   return CATEGORY.find((c) => aqi <= c.max) || CATEGORY[CATEGORY.length - 1];
@@ -323,6 +358,7 @@ function renderCities() {
 let lastFocused = null;
 
 function openCity(city) {
+  syncUrl({ city: city.id });
   const cat = categoryOf(city.aqi);
   const model = city.model;
   const bulletin = city.bulletin;
@@ -409,6 +445,7 @@ function openCity(city) {
 }
 
 function closeModal() {
+  syncUrl({ city: null });
   $("#cityModal").hidden = true;
   document.body.style.overflow = "";
   setBackgroundInert(false);
@@ -666,6 +703,7 @@ async function init() {
     renderCities();
     renderDiwali();
     renderSources();
+    applyUrlState();
   } catch (err) {
     console.error(err);
     $("#updatedAt").textContent = "Data unavailable";
@@ -685,6 +723,7 @@ function selectTab(btn, { scroll = false } = {}) {
     b.tabIndex = active ? 0 : -1;
   }
   for (const p of $$(".tab-panel")) p.hidden = p.id !== `panel-${btn.dataset.tab}`;
+  syncUrl({ tab: btn.dataset.tab === "dashboard" ? null : btn.dataset.tab });
   if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -705,7 +744,13 @@ tabs.forEach((btn, i) => {
 
 $("#searchInput")?.addEventListener("input", (e) => {
   state.search = e.target.value;
+  syncUrl({ q: e.target.value.trim() || null });
   renderCities();
+});
+
+window.addEventListener("popstate", () => {
+  applyUrlState();
+  if (!new URLSearchParams(location.search).get("city") && !$("#cityModal")?.hidden) closeModal();
 });
 
 $$("#tierFilter .seg-btn").forEach((btn) => {
