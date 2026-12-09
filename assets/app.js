@@ -549,7 +549,10 @@ function renderDiwaliChart(Y, year) {
     $("#diwaliChart").innerHTML = `<p class="muted">Official Diwali-night values will appear here once the D+1 bulletin is published.</p>`;
     return;
   }
-  const top = Y.cities.filter((c) => c.changePct != null).slice(0, 15);
+  // Don't rely on diwali.json row order (generator sorts today, but the
+  // chart contract is "biggest jumps" — enforce it here).
+  const top = Y.cities.filter((c) => c.changePct != null)
+    .sort((a, b) => b.changePct - a.changePct).slice(0, 15);
   const max = Math.max(20, ...top.map((c) => Math.max(0, c.changePct)));
   $("#diwaliChart").innerHTML = top.map((c) => {
     const cat = categoryOf(c.diwaliAqi);
